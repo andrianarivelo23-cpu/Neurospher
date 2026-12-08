@@ -1,0 +1,769 @@
+Vous voulez probablement une version HTML complète corrigée, dans un seul fichier. Voici où la placer : `index.html`.
+
+```html
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroSphere · IA en ligne</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background: #f9fafc;
+            color: #1e1e2f;
+            line-height: 1.6;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 5%;
+            background: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: #2d2d5e;
+        }
+
+        .logo i {
+            background: linear-gradient(135deg, #6366f1, #a855f7);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-size: 2rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #3a3a5e;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #6366f1;
+        }
+
+        .btn-outline,
+        .btn-primary,
+        .btn-demo {
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn-outline {
+            border: 1.5px solid #6366f1;
+            background: transparent;
+            padding: 0.6rem 1.4rem;
+            color: #6366f1;
+        }
+
+        .btn-outline:hover {
+            background: #6366f1;
+            color: white;
+        }
+
+        .hero {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 2rem;
+            padding: 4rem 8% 5rem;
+            background: linear-gradient(145deg, #ffffff, #f4f6ff);
+        }
+
+        .hero-content {
+            flex: 1 1 400px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background: #e0e7ff;
+            color: #4f46e5;
+            font-weight: 600;
+            font-size: 0.85rem;
+            padding: 0.4rem 1rem;
+            border-radius: 40px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            line-height: 1.15;
+            margin-bottom: 1.2rem;
+            color: #1a1a2e;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, #6366f1, #a855f7, #ec4899);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            max-width: 600px;
+            font-size: 1.2rem;
+            color: #4b4b6b;
+            margin-bottom: 2rem;
+        }
+
+        .hero-actions,
+        .demo-input-area {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .btn-primary {
+            border: none;
+            padding: 0.9rem 2.2rem;
+            color: white;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            box-shadow: 0 12px 24px -10px #6366f1b0;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .stat-item h3 {
+            font-size: 1.8rem;
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            margin: 0;
+        }
+
+        .hero-visual {
+            flex: 1 1 350px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .ai-card {
+            width: 100%;
+            max-width: 380px;
+            padding: 1.8rem;
+            border-radius: 2.5rem;
+            background: white;
+            box-shadow: 0 30px 50px -20px rgba(99, 102, 241, 0.25);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .chat-bubble {
+            background: #f3f4ff;
+            padding: 1rem 1.2rem;
+            border-radius: 1.5rem 1.5rem 1.5rem 0.3rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .chat-bubble.ai {
+            background: #ede9fe;
+            border-radius: 1.5rem 1.5rem 0.3rem 1.5rem;
+            margin-left: 1.5rem;
+        }
+
+        .pulse-dot {
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+
+        .features {
+            padding: 5rem 8%;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.4rem;
+            margin-bottom: 0.8rem;
+        }
+
+        .section-sub {
+            text-align: center;
+            color: #5f5f7e;
+            max-width: 600px;
+            margin: 0 auto 3.5rem;
+            font-size: 1.15rem;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: #fafaff;
+            padding: 2.2rem 1.8rem;
+            border-radius: 2rem;
+            border: 1px solid #edf0ff;
+        }
+
+        .feature-card:hover {
+            border-color: #c7d2fe;
+            transform: translateY(-4px);
+        }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            background: #eef2ff;
+            border-radius: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            color: #4f46e5;
+            font-size: 2rem;
+        }
+
+        .feature-card h3 {
+            margin-bottom: 0.7rem;
+        }
+
+        .feature-card p {
+            color: #55557a;
+        }
+
+        .demo-section {
+            padding: 4rem 8%;
+            background: linear-gradient(145deg, #f6f7ff, #ffffff);
+        }
+
+        .demo-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 2rem;
+            padding: 2.5rem;
+            border: 1px solid #e4e7fc;
+            box-shadow: 0 30px 50px -25px #a5b4fc;
+        }
+
+        .demo-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            gap: 1rem;
+        }
+
+        .demo-header span {
+            background: #e0e7ff;
+            padding: 0.3rem 1rem;
+            border-radius: 30px;
+            color: #4f46e5;
+            font-size: 0.85rem;
+        }
+
+        .chat-output {
+            background: #f9faff;
+            border-radius: 1.5rem;
+            padding: 1.8rem;
+            min-height: 160px;
+            border: 1px solid #eef2ff;
+            margin-bottom: 1.8rem;
+            white-space: pre-wrap;
+            word-break: break-word;
+        }
+
+        .demo-input-area input {
+            flex: 1 1 250px;
+            padding: 1rem 1.5rem;
+            border-radius: 60px;
+            border: 1.5px solid #d9def0;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .demo-input-area input:focus {
+            border-color: #8b5cf6;
+            box-shadow: 0 0 0 4px #8b5cf620;
+        }
+
+        .btn-demo {
+            border: none;
+            background: #1e1e2f;
+            color: white;
+            padding: 1rem 2.2rem;
+        }
+
+        .btn-demo:hover {
+            background: #2d2d4a;
+        }
+
+        .examples {
+            display: flex;
+            gap: 0.8rem;
+            margin-top: 1.2rem;
+            flex-wrap: wrap;
+        }
+
+        .examples .btn-outline {
+            padding: 0.5rem 1.2rem;
+            font-size: 0.85rem;
+        }
+
+        footer {
+            background: #0b0b16;
+            color: #aeaccf;
+            padding: 3rem 8% 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 2.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .footer-brand span {
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 1.2rem;
+        }
+
+        .footer-col a {
+            display: block;
+            color: #aeaccf;
+            text-decoration: none;
+            margin-bottom: 0.7rem;
+        }
+
+        .footer-col a:hover {
+            color: #c7d2fe;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid #25253a;
+            padding-top: 1.8rem;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero {
+                padding: 2.5rem 5% 3rem;
+                text-align: center;
+            }
+
+            .hero-actions,
+            .hero-stats {
+                justify-content: center;
+            }
+
+            .hero-stats {
+                flex-wrap: wrap;
+            }
+
+            .demo-header,
+            .footer-bottom {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .demo-container {
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .btn-primary,
+            .btn-demo {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">
+            <i class="fas fa-brain"></i>
+            <span>NeuroSphere</span>
+        </div>
+
+        <div class="nav-links">
+            <a href="#produit">Produit</a>
+            <a href="#solutions">Solutions</a>
+            <a href="#tarifs">Tarifs</a>
+            <a href="#ressources">Ressources</a>
+        </div>
+
+        <button class="btn-outline" type="button">Essai gratuit</button>
+    </nav>
+
+    <section class="hero" id="produit">
+        <div class="hero-content">
+            <span class="hero-badge">
+                <i class="fas fa-bolt"></i> IA conversationnelle nouvelle génération
+            </span>
+
+            <h1>L'intelligence artificielle <span>en ligne</span> à votre service.</h1>
+            <p>
+                Automatisez, créez et innovez avec une IA accessible instantanément
+                depuis votre navigateur. Aucune installation requise.
+            </p>
+
+            <div class="hero-actions">
+                <button class="btn-primary" type="button">
+                    <i class="fas fa-rocket"></i> Démarrer maintenant
+                </button>
+
+                <a class="btn-outline" href="#demo" style="text-decoration: none;">
+                    <i class="fas fa-play"></i> Voir la démo
+                </a>
+            </div>
+
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3>+2M</h3>
+                    <p>utilisateurs actifs</p>
+                </div>
+                <div class="stat-item">
+                    <h3>99,9%</h3>
+                    <p>disponibilité</p>
+                </div>
+                <div class="stat-item">
+                    <h3>150+</h3>
+                    <p>modèles IA</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-visual">
+            <div class="ai-card">
+                <div class="card-header">
+                    <i class="fas fa-robot"></i>
+                    <h4>Assistant IA <span class="pulse-dot"></span></h4>
+                </div>
+
+                <div class="chat-bubble">
+                    Bonjour 👋 Comment puis-je vous aider aujourd'hui ?
+                </div>
+
+                <div class="chat-bubble ai">
+                    <i class="fas fa-lightbulb"></i>
+                    Je peux générer du texte, analyser des données ou répondre à vos questions.
+                </div>
+
+                <p style="margin-top: 1rem; font-size: 0.85rem; color: #6b6b8a;">
+                    <i class="fas fa-check-circle" style="color: #22c55e;"></i>
+                    Connecté · prêt à l'emploi
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section class="features" id="solutions">
+        <h2 class="section-title">Tout ce dont vous avez besoin, en ligne</h2>
+        <p class="section-sub">
+            Une suite d'outils IA puissants, accessibles depuis n'importe quel navigateur.
+        </p>
+
+        <div class="grid-3">
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-comment-dots"></i>
+                </div>
+                <h3>Chat intelligent</h3>
+                <p>
+                    Dialoguez avec une IA contextuelle, affinez vos prompts et obtenez
+                    des réponses précises en temps réel.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-file-alt"></i>
+                </div>
+                <h3>Génération de contenu</h3>
+                <p>
+                    Articles, résumés, traductions, e-mails… L'IA rédige pour vous
+                    en quelques secondes.
+                </p>
+            </article>
+
+            <article class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-chart-line"></i>
+                </div>
+                <h3>Analyse de données</h3>
+                <p>
+                    Importez vos fichiers et laissez l'IA détecter des tendances,
+                    créer des graphiques et des rapports.
+                </p>
+            </article>
+        </div>
+    </section>
+
+    <section class="demo-section" id="demo">
+        <h2 class="section-title" style="margin-bottom: 2rem;">Testez l'IA en direct</h2>
+
+        <div class="demo-container">
+            <div class="demo-header">
+                <h3>
+                    <i class="fas fa-bolt" style="color: #8b5cf6;"></i>
+                    Démo instantanée
+                </h3>
+                <span>Propulsé par NeuroSphere</span>
+            </div>
+
+            <div class="chat-output" id="chatOutput">
+                <i class="fas fa-robot"></i> Bonjour ! Je suis votre assistant IA.
+                Posez-moi une question ou choisissez un exemple ci-dessous.
+            </div>
+
+            <div class="demo-input-area">
+                <input
+                    type="text"
+                    id="userInput"
+                    placeholder="Écrivez votre message..."
+                    value="Qu'est-ce que l'IA ?"
+                >
+
+                <button class="btn-demo" id="sendBtn" type="button">
+                    <i class="fas fa-paper-plane"></i> Envoyer
+                </button>
+            </div>
+
+            <div class="examples">
+                <button class="btn-outline" type="button" data-example="Explique-moi le machine learning simplement.">
+                    💡 Machine learning
+                </button>
+
+                <button class="btn-outline" type="button" data-example="Génère un slogan pour une marque de café bio.">
+                    ☕ Slogan café
+                </button>
+
+                <button class="btn-outline" type="button" data-example="Quels sont les avantages de l'IA en ligne ?">
+                    🌐 IA en ligne
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="ressources">
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <i class="fas fa-brain"></i>
+                <span>NeuroSphere</span>
+                <p>L'IA en ligne, simple, puissante et accessible à tous.</p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Produit</h4>
+                <a href="#produit">Fonctionnalités</a>
+                <a href="#produit">API</a>
+                <a href="#produit">Intégrations</a>
+                <a href="#tarifs">Tarifs</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Ressources</h4>
+                <a href="#ressources">Documentation</a>
+                <a href="#ressources">Tutoriels</a>
+                <a href="#ressources">Blog</a>
+                <a href="#ressources">Support</a>
+            </div>
+
+            <div class="footer-col">
+                <h4>Entreprise</h4>
+                <a href="#produit">À propos</a>
+                <a href="#ressources">Carrières</a>
+                <a href="#ressources">Confidentialité</a>
+                <a href="#ressources">Conditions</a>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div>© 2025 NeuroSphere. Tous droits réservés.</div>
+            <div>
+                <i class="fab fa-twitter"></i>
+                <i class="fab fa-linkedin-in"></i>
+                <i class="fab fa-github"></i>
+                <i class="fab fa-discord"></i>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const chatOutput = document.getElementById("chatOutput");
+        const userInput = document.getElementById("userInput");
+        const sendBtn = document.getElementById("sendBtn");
+
+        const iaResponses = {
+            "qu'est-ce que l'ia ?":
+                "L'intelligence artificielle (IA) désigne les techniques permettant à des machines d'imiter certaines capacités humaines : apprentissage, raisonnement, perception et compréhension du langage.",
+
+            "explique-moi le machine learning simplement.":
+                "Le machine learning est une branche de l'IA où une machine apprend à partir de données, sans être entièrement programmée pour chaque cas.",
+
+            "génère un slogan pour une marque de café bio.":
+                "« La nature dans chaque tasse, l'éthique dans chaque grain. »",
+
+            "quels sont les avantages de l'ia en ligne ?":
+                "L'IA en ligne offre un accès instantané sans installation, des mises à jour continues, une collaboration en temps réel et une utilisation facilement évolutive."
+        };
+
+        function normalizeText(text) {
+            return text
+                .trim()
+                .toLowerCase()
+                .normalize("NFD")
+                .replace(/[\u0300-\u036f]/g, "");
+        }
+
+        function getResponse(message) {
+            const normalizedMessage = normalizeText(message);
+
+            for (const [question, response] of Object.entries(iaResponses)) {
+                if (normalizeText(question) === normalizedMessage) {
+                    return response;
+                }
+            }
+
+            if (normalizedMessage.includes("machine learning") || normalizedMessage.includes("ml")) {
+                return iaResponses["explique-moi le machine learning simplement."];
+            }
+
+            if (
+                normalizedMessage.includes("slogan") ||
+                normalizedMessage.includes("cafe")
+            ) {
+                return iaResponses["génère un slogan pour une marque de café bio."];
+            }
+
+            if (
+                normalizedMessage.includes("avantage") ||
+                normalizedMessage.includes("en ligne")
+            ) {
+                return iaResponses["quels sont les avantages de l'ia en ligne ?"];
+            }
+
+            if (
+                normalizedMessage.includes("ia") ||
+                normalizedMessage.includes("intelligence artificielle")
+            ) {
+                return iaResponses["qu'est-ce que l'ia ?"];
+            }
+
+            return "Je suis une IA de démonstration. Essayez une question sur l'IA, le machine learning, un slogan ou les avantages de l'IA en ligne.";
+        }
+
+        function sendMessage() {
+            const text = userInput.value.trim();
+
+            if (!text) {
+                userInput.focus();
+                return;
+            }
+
+            chatOutput.textContent = "";
+
+            const userMessage = document.createElement("div");
+            userMessage.textContent = "Vous : " + text;
+            chatOutput.appendChild(userMessage);
+
+            sendBtn.disabled = true;
+
+            window.setTimeout(() => {
+                const response = getResponse(text);
+
+                const aiMessage = document.createElement("div");
+                aiMessage.style.marginTop = "1rem";
+                aiMessage.style.color = "#3b2e7a";
+                aiMessage.textContent = "Assistant IA : " + response;
+
+                chatOutput.appendChild(aiMessage);
+                chatOutput.scrollTop = chatOutput.scrollHeight;
+
+                sendBtn.disabled = false;
+                userInput.value = "";
+                userInput.focus();
+            }, 300);
+        }
+
+        sendBtn.addEventListener("click", sendMessage);
+
+        userInput.addEventListener("keydown", (event) => {
+            if (event.key === "Enter") {
+                event.preventDefault();
+                sendMessage();
+            }
+        });
+
+        document.querySelectorAll("[data-example]").forEach((button) => {
+            button.addEventListener("click", () => {
+                userInput.value = button.dataset.example;
+                userInput.focus();
+            });
+        });
+    </script>
+</body>
+</html>
+```
+
+Enregistrez ce code sous le nom **`index.html`**, puis ouvrez-le avec votre navigateur.
